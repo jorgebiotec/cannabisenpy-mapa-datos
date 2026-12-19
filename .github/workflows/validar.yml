@@ -1,0 +1,15 @@
+name: Validar datos
+on:
+  push:
+    paths: ['data.json', 'validar.mjs']
+  pull_request:
+    paths: ['data.json', 'validar.mjs']
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node validar.mjs
