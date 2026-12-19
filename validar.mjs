@@ -8,6 +8,11 @@ const fecha = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !isNaN(Date.parse(s)
 const url = (u) => { try { return ['https:', 'http:'].includes(new URL(u).protocol); } catch { return false; } };
 const hoy = new Date(), vistos = new Set();
 if (!fecha(data.meta?.actualizado)) err.push('meta.actualizado debe ser AAAA-MM-DD');
+const f = data.meta?.formulario;
+if (f) {
+  if (!/^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/i.test(f.url || '')) err.push('meta.formulario.url debe ser un enlace https de Google Forms');
+  if (f.entradaPais && !/^\d+$/.test(String(f.entradaPais))) err.push('meta.formulario.entradaPais debe ser solo números (o vacío)');
+}
 if (!Array.isArray(data.jurisdicciones) || data.jurisdicciones.length < 10) err.push('Faltan fichas');
 for (const j of data.jurisdicciones || []) {
   const t = `${j.iso3} (${j.nombre})`;
